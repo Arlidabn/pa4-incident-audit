@@ -1,0 +1,12 @@
+services:
+  linkwatch:
+    build:
+      context: ./app
+      args:
+        SEED: "17"
+    image: bytown-linkwatch:seed-17
+    container_name: bytown-linkwatch-17
+    environment:
+      - DATA_FILE=/app/data/links.log
+    ports:
+      - "8817:8817"
