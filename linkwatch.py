@@ -65,7 +65,7 @@ def summarize(records):
 def status_code(summary):
     """HTTP status for a summary: 200 when every device is up, 503 when one or more is down."""
     if summary["down"]:
-        return 500
+        return 503
     return 200
 
 
