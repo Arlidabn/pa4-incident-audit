@@ -13,7 +13,7 @@ DATA_FILE = os.environ.get("DATA_FILE", "data/links.log")
 def handle(path, log_text):
     """Return (status code, body) for a request path. log_text is the content of the log file."""
     if path == "/health":
-        return 200, json.dumps({"status": "up", "seed": linkwatch.SEED})
+        return 200, json.dumps({"status": "ok", "seed": linkwatch.SEED})
     if path == "/summary":
         summary = linkwatch.summarize(linkwatch.read_log(log_text))
         return linkwatch.status_code(summary), linkwatch.to_json(summary)
